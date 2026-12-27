@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "454279736314",
+    "project_id": "fyp-resqlink",
+    "storage_bucket": "fyp-resqlink.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:454279736314:android:a142759ecf6093ed979243",
+        "android_client_info": {
+          "package_name": "pk.edu.resqlink.showcase"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "454279736314-aii2as60hqsqdtk8hk9okth9jdcmsk78.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDokZrTpkqD5Lb3lfs2FjLrsJ1vMwWy7o4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "454279736314-aii2as60hqsqdtk8hk9okth9jdcmsk78.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

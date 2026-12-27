@@ -1,0 +1,281 @@
+[debug] [2026-12-21T04:55:07.423Z] ----------------------------------------------------------------------
+[debug] [2026-12-21T04:55:07.434Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\hp\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js projects:list --json
+[debug] [2026-12-21T04:55:07.436Z] CLI Version:   16.0.1
+[debug] [2026-12-21T04:55:07.437Z] Platform:      win32
+[debug] [2026-12-21T04:55:07.437Z] Node Version:  v26.5.0
+[debug] [2026-12-21T04:55:07.438Z] Detected Agent: codex_cli
+[debug] [2026-12-21T04:55:07.438Z] Time:          Mon Dec 21 2026 09:55:07 GMT+0500 (Pakistan Standard Time)
+[debug] [2026-12-21T04:55:07.438Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-21T04:55:07.476Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-21T04:55:07.477Z] > authorizing via signed-in user (bot35470@gmail.com)
+[debug] [2026-12-21T04:55:07.547Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:07.548Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:07.553Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects pageSize=1000
+[debug] [2026-12-21T04:55:13.880Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects 200
+[debug] [2026-12-21T04:55:13.883Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects [omitted]
+[info] ┌──────────────────────┬────────────────┬────────────────┬──────────────────────┐
+│ Project Display Name │ Project ID     │ Project Number │ Resource Location ID │
+├──────────────────────┼────────────────┼────────────────┼──────────────────────┤
+│ Finora               │ finora-pk-2026 │ 387629816820   │ [Not specified]      │
+├──────────────────────┼────────────────┼────────────────┼──────────────────────┤
+│ Fyp Resqlink         │ fyp-resqlink   │ 454279736314   │ [Not specified]      │
+└──────────────────────┴────────────────┴────────────────┴──────────────────────┘
+[info] 
+[info] 2 project(s) total.
+[debug] [2026-12-21T04:55:18.926Z] ----------------------------------------------------------------------
+[debug] [2026-12-21T04:55:18.935Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\hp\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js apps:list android --json --project=fyp-resqlink
+[debug] [2026-12-21T04:55:18.936Z] CLI Version:   16.0.1
+[debug] [2026-12-21T04:55:18.937Z] Platform:      win32
+[debug] [2026-12-21T04:55:18.937Z] Node Version:  v26.5.0
+[debug] [2026-12-21T04:55:18.937Z] Detected Agent: codex_cli
+[debug] [2026-12-21T04:55:18.938Z] Time:          Mon Dec 21 2026 09:55:18 GMT+0500 (Pakistan Standard Time)
+[debug] [2026-12-21T04:55:18.938Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-21T04:55:19.206Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-21T04:55:19.212Z] > authorizing via signed-in user (bot35470@gmail.com)
+[debug] [2026-12-21T04:55:19.274Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:19.275Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:19.279Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/fyp-resqlink/androidApps pageSize=100
+[debug] [2026-12-21T04:55:19.280Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/projects/fyp-resqlink/androidApps  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T04:55:20.274Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/fyp-resqlink/androidApps 200
+[debug] [2026-12-21T04:55:20.275Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/fyp-resqlink/androidApps {}
+[info] No apps found.
+[debug] [2026-12-21T04:55:24.930Z] ----------------------------------------------------------------------
+[debug] [2026-12-21T04:55:24.975Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\hp\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js apps:create android resqlink (android) --package-name=pk.edu.resqlink.showcase --json --project=fyp-resqlink
+[debug] [2026-12-21T04:55:24.977Z] CLI Version:   16.0.1
+[debug] [2026-12-21T04:55:24.978Z] Platform:      win32
+[debug] [2026-12-21T04:55:24.980Z] Node Version:  v26.5.0
+[debug] [2026-12-21T04:55:24.980Z] Detected Agent: codex_cli
+[debug] [2026-12-21T04:55:24.981Z] Time:          Mon Dec 21 2026 09:55:24 GMT+0500 (Pakistan Standard Time)
+[debug] [2026-12-21T04:55:24.981Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-21T04:55:25.293Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-21T04:55:25.298Z] > authorizing via signed-in user (bot35470@gmail.com)
+[info] Create your ANDROID app in project fyp-resqlink:
+[debug] [2026-12-21T04:55:25.371Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:25.372Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:25.376Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1beta1/projects/fyp-resqlink/androidApps [none]
+[debug] [2026-12-21T04:55:25.377Z] >>> [apiv2][(partial)header] POST https://firebase.googleapis.com/v1beta1/projects/fyp-resqlink/androidApps  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T04:55:25.377Z] >>> [apiv2][body] POST https://firebase.googleapis.com/v1beta1/projects/fyp-resqlink/androidApps {"displayName":"resqlink (android)","packageName":"pk.edu.resqlink.showcase"}
+[debug] [2026-12-21T04:55:28.693Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1beta1/projects/fyp-resqlink/androidApps 200
+[debug] [2026-12-21T04:55:28.694Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1beta1/projects/fyp-resqlink/androidApps {"name":"operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy"}
+[debug] [2026-12-21T04:55:28.701Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:28.701Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:28.703Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy [none]
+[debug] [2026-12-21T04:55:28.703Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T04:55:29.246Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy 200
+[debug] [2026-12-21T04:55:29.246Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy {"name":"operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy"}
+[debug] [2026-12-21T04:55:29.753Z] [Create Android app Poller] Retrying task index 0
+[debug] [2026-12-21T04:55:29.754Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:29.754Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:29.754Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy [none]
+[debug] [2026-12-21T04:55:29.755Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T04:55:30.416Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy 200
+[debug] [2026-12-21T04:55:30.416Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy {"name":"operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy"}
+[debug] [2026-12-21T04:55:31.418Z] [Create Android app Poller] Retrying task index 0
+[debug] [2026-12-21T04:55:31.419Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:31.420Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:31.420Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy [none]
+[debug] [2026-12-21T04:55:31.420Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T04:55:32.205Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy 200
+[debug] [2026-12-21T04:55:32.205Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy {"name":"operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy"}
+[debug] [2026-12-21T04:55:34.230Z] [Create Android app Poller] Retrying task index 0
+[debug] [2026-12-21T04:55:34.232Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:34.232Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:34.233Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy [none]
+[debug] [2026-12-21T04:55:34.233Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T04:55:34.947Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy 200
+[debug] [2026-12-21T04:55:34.948Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy {"name":"operations/workflows/N2I2OTI3NTYtY2JlNC00NGVkLTljMDAtYmZjOWU5OGRiYmUy","done":true,"response":{"@type":"type.googleapis.com/google.firebase.service.v1beta1.AndroidApp","name":"projects/fyp-resqlink/androidApps/1:454279736314:android:a142759ecf6093ed979243","appId":"1:454279736314:android:a142759ecf6093ed979243","displayName":"resqlink (android)","projectId":"fyp-resqlink","packageName":"pk.edu.resqlink.showcase","apiKeyId":"f91b4291-5d2c-417f-9e1d-6952dfac0d01","state":"ACTIVE","expireTime":"1970-01-01T00:00:00Z","etag":"1_fb7573a9-981f-46ab-b17b-3f7ae86a16f3"}}
+[info] 
+[info] 🎉🎉🎉 Your Firebase ANDROID App is ready! 🎉🎉🎉
+[info] 
+[info] App information:
+[info]   - App ID: 1:454279736314:android:a142759ecf6093ed979243
+[info]   - Display name: resqlink (android)
+[info]   - Package name: pk.edu.resqlink.showcase
+[info] 
+[info] You can run this command to print out your new app's Google Services config:
+[info]   firebase apps:sdkconfig ANDROID 1:454279736314:android:a142759ecf6093ed979243
+[debug] [2026-12-21T04:55:39.325Z] ----------------------------------------------------------------------
+[debug] [2026-12-21T04:55:39.334Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\hp\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js apps:sdkconfig android 1:454279736314:android:a142759ecf6093ed979243 --json
+[debug] [2026-12-21T04:55:39.334Z] CLI Version:   16.0.1
+[debug] [2026-12-21T04:55:39.335Z] Platform:      win32
+[debug] [2026-12-21T04:55:39.335Z] Node Version:  v26.5.0
+[debug] [2026-12-21T04:55:39.336Z] Detected Agent: codex_cli
+[debug] [2026-12-21T04:55:39.336Z] Time:          Mon Dec 21 2026 09:55:39 GMT+0500 (Pakistan Standard Time)
+[debug] [2026-12-21T04:55:39.336Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-21T04:55:39.395Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-21T04:55:39.396Z] > authorizing via signed-in user (bot35470@gmail.com)
+[debug] [2026-12-21T04:55:39.436Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:39.436Z] Checked if tokens are valid: true, expires at: 1797831950274
+[debug] [2026-12-21T04:55:39.439Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/-/androidApps/1:454279736314:android:a142759ecf6093ed979243/config [none]
+[debug] [2026-12-21T04:55:41.284Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/-/androidApps/1:454279736314:android:a142759ecf6093ed979243/config 200
+[debug] [2026-12-21T04:55:41.284Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/-/androidApps/1:454279736314:android:a142759ecf6093ed979243/config {"configFilename":"google-services.json","configFileContents":"ewogICJwcm9qZWN0X2luZm8iOiB7CiAgICAicHJvamVjdF9udW1iZXIiOiAiNDU0Mjc5NzM2MzE0IiwKICAgICJwcm9qZWN0X2lkIjogImZ5cC1yZXNxbGluayIsCiAgICAic3RvcmFnZV9idWNrZXQiOiAiZnlwLXJlc3FsaW5rLmZpcmViYXNlc3RvcmFnZS5hcHAiCiAgfSwKICAiY2xpZW50IjogWwogICAgewogICAgICAiY2xpZW50X2luZm8iOiB7CiAgICAgICAgIm1vYmlsZXNka19hcHBfaWQiOiAiMTo0NTQyNzk3MzYzMTQ6YW5kcm9pZDphMTQyNzU5ZWNmNjA5M2VkOTc5MjQzIiwKICAgICAgICAiYW5kcm9pZF9jbGllbnRfaW5mbyI6IHsKICAgICAgICAgICJwYWNrYWdlX25hbWUiOiAicGsuZWR1LnJlc3FsaW5rLnNob3djYXNlIgogICAgICAgIH0KICAgICAgfSwKICAgICAgIm9hdXRoX2NsaWVudCI6IFsKICAgICAgICB7CiAgICAgICAgICAiY2xpZW50X2lkIjogIjQ1NDI3OTczNjMxNC1haWkyYXM2MGhxc3FkdGs4aGs5b2t0aDlqZGNtc2s3OC5hcHBzLmdvb2dsZXVzZXJjb250ZW50LmNvbSIsCiAgICAgICAgICAiY2xpZW50X3R5cGUiOiAzCiAgICAgICAgfQogICAgICBdLAogICAgICAiYXBpX2tleSI6IFsKICAgICAgICB7CiAgICAgICAgICAiY3VycmVudF9rZXkiOiAiQUl6YVN5RG9rWnJUcGtxRDVMYjNsZnMyRmpMcnNKMXZNd1d5N280IgogICAgICAgIH0KICAgICAgXSwKICAgICAgInNlcnZpY2VzIjogewogICAgICAgICJhcHBpbnZpdGVfc2VydmljZSI6IHsKICAgICAgICAgICJvdGhlcl9wbGF0Zm9ybV9vYXV0aF9jbGllbnQiOiBbCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAiY2xpZW50X2lkIjogIjQ1NDI3OTczNjMxNC1haWkyYXM2MGhxc3FkdGs4aGs5b2t0aDlqZGNtc2s3OC5hcHBzLmdvb2dsZXVzZXJjb250ZW50LmNvbSIsCiAgICAgICAgICAgICAgImNsaWVudF90eXBlIjogMwogICAgICAgICAgICB9CiAgICAgICAgICBdCiAgICAgICAgfQogICAgICB9CiAgICB9CiAgXSwKICAiY29uZmlndXJhdGlvbl92ZXJzaW9uIjogIjEiCn0="}
+[info] {
+  "project_info": {
+    "project_number": "454279736314",
+    "project_id": "fyp-resqlink",
+    "storage_bucket": "fyp-resqlink.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:454279736314:android:a142759ecf6093ed979243",
+        "android_client_info": {
+          "package_name": "pk.edu.resqlink.showcase"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "454279736314-aii2as60hqsqdtk8hk9okth9jdcmsk78.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDokZrTpkqD5Lb3lfs2FjLrsJ1vMwWy7o4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "454279736314-aii2as60hqsqdtk8hk9okth9jdcmsk78.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
+[debug] [2026-12-21T17:26:43.666Z] ----------------------------------------------------------------------
+[debug] [2026-12-21T17:26:43.695Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\hp\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only auth --project fyp-resqlink
+[debug] [2026-12-21T17:26:43.696Z] CLI Version:   16.0.1
+[debug] [2026-12-21T17:26:43.698Z] Platform:      win32
+[debug] [2026-12-21T17:26:43.699Z] Node Version:  v26.5.0
+[debug] [2026-12-21T17:26:43.700Z] Detected Agent: codex_cli
+[debug] [2026-12-21T17:26:43.701Z] Time:          Mon Dec 21 2026 22:26:43 GMT+0500 (Pakistan Standard Time)
+[debug] [2026-12-21T17:26:43.701Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-21T17:26:50.998Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-21T17:26:51.000Z] > authorizing via signed-in user (bot35470@gmail.com)
+[debug] [2026-12-21T17:26:51.001Z] [iam] checking project fyp-resqlink for permissions ["firebase.projects.get","firebase.projects.update","firebaseauth.configs.update"]
+[debug] [2026-12-21T17:26:51.130Z] Checked if tokens are valid: false, expires at: 1797835666561
+[debug] [2026-12-21T17:26:51.131Z] Checked if tokens are valid: false, expires at: 1797835666561
+[debug] [2026-12-21T17:26:51.132Z] > refreshing access token with scopes: []
+[debug] [2026-12-21T17:26:51.151Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-21T17:26:51.152Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-21T17:26:52.063Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-12-21T17:26:52.064Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-21T17:26:52.107Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/fyp-resqlink:testIamPermissions [none]
+[debug] [2026-12-21T17:26:52.109Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/fyp-resqlink:testIamPermissions  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T17:26:52.111Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/fyp-resqlink:testIamPermissions {"permissions":["firebase.projects.get","firebase.projects.update","firebaseauth.configs.update"]}
+[debug] [2026-12-21T17:26:53.883Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/fyp-resqlink:testIamPermissions 200
+[debug] [2026-12-21T17:26:53.883Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/fyp-resqlink:testIamPermissions {"permissions":["firebase.projects.get","firebase.projects.update","firebaseauth.configs.update"]}
+[info] 
+[info] === Deploying to 'fyp-resqlink'...
+[info] 
+[info] i  deploying auth 
+[debug] [2026-12-21T17:26:53.890Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:26:53.890Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:26:53.893Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/fyp-resqlink:searchApps pageSize=100
+[debug] [2026-12-21T17:26:53.893Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/projects/fyp-resqlink:searchApps  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T17:26:54.553Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/fyp-resqlink:searchApps 200
+[debug] [2026-12-21T17:26:54.553Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/fyp-resqlink:searchApps {"apps":[{"name":"projects/fyp-resqlink/androidApps/1:454279736314:android:a142759ecf6093ed979243","displayName":"resqlink (android)","platform":"ANDROID","appId":"1:454279736314:android:a142759ecf6093ed979243","namespace":"pk.edu.resqlink.showcase","apiKeyId":"f91b4291-5d2c-417f-9e1d-6952dfac0d01","state":"ACTIVE","expireTime":"1970-01-01T00:00:00Z"}]}
+[info] Enabling auth providers: email/password, Google sign-in...
+[debug] [2026-12-21T17:26:54.556Z] [provision] Starting Firebase app provisioning...
+[debug] [2026-12-21T17:26:54.556Z] [provision] Request: {
+  "appNamespace": "1:454279736314:android:a142759ecf6093ed979243",
+  "parent": "projects/fyp-resqlink",
+  "firebaseAuthInput": {
+    "emailAuthProviderMode": "PROVIDER_ENABLED",
+    "googleSigninProviderMode": "PROVIDER_ENABLED",
+    "googleSigninProviderConfig": {
+      "publicDisplayName": "ResQLink",
+      "customerSupportEmail": "bot35470@gmail.com",
+      "oauthRedirectUris": [
+        "https://fyp-resqlink.firebaseapp.com/__/auth/handler"
+      ]
+    }
+  },
+  "androidInput": {}
+}
+[debug] [2026-12-21T17:26:54.557Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:26:54.558Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:26:54.558Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1alpha/firebase:provisionFirebaseApp [none]
+[debug] [2026-12-21T17:26:54.559Z] >>> [apiv2][(partial)header] POST https://firebase.googleapis.com/v1alpha/firebase:provisionFirebaseApp  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T17:26:54.559Z] >>> [apiv2][body] POST https://firebase.googleapis.com/v1alpha/firebase:provisionFirebaseApp {"appNamespace":"1:454279736314:android:a142759ecf6093ed979243","parent":"projects/fyp-resqlink","firebaseAuthInput":{"emailAuthProviderMode":"PROVIDER_ENABLED","googleSigninProviderMode":"PROVIDER_ENABLED","googleSigninProviderConfig":{"publicDisplayName":"ResQLink","customerSupportEmail":"bot35470@gmail.com","oauthRedirectUris":["https://fyp-resqlink.firebaseapp.com/__/auth/handler"]}},"androidInput":{}}
+[debug] [2026-12-21T17:26:56.103Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1alpha/firebase:provisionFirebaseApp 200
+[debug] [2026-12-21T17:26:56.104Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1alpha/firebase:provisionFirebaseApp {"name":"operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk"}
+[debug] [2026-12-21T17:26:56.104Z] [provision] Operation started: operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk
+[debug] [2026-12-21T17:26:56.105Z] [provision] Polling for operation completion...
+[debug] [2026-12-21T17:26:56.118Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:26:56.119Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:26:56.120Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk [none]
+[debug] [2026-12-21T17:26:56.121Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T17:26:56.817Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk 200
+[debug] [2026-12-21T17:26:56.817Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk {"name":"operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk"}
+[debug] [2026-12-21T17:26:57.023Z] [Provision Firebase App Poller] Retrying task index 0
+[debug] [2026-12-21T17:26:57.024Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:26:57.024Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:26:57.025Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk [none]
+[debug] [2026-12-21T17:26:57.025Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T17:26:57.733Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk 200
+[debug] [2026-12-21T17:26:57.734Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk {"name":"operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk"}
+[debug] [2026-12-21T17:26:58.147Z] [Provision Firebase App Poller] Retrying task index 0
+[debug] [2026-12-21T17:26:58.147Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:26:58.148Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:26:58.148Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk [none]
+[debug] [2026-12-21T17:26:58.149Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T17:26:58.752Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk 200
+[debug] [2026-12-21T17:26:58.752Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk {"name":"operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk"}
+[debug] [2026-12-21T17:26:59.560Z] [Provision Firebase App Poller] Retrying task index 0
+[debug] [2026-12-21T17:26:59.562Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:26:59.562Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:26:59.583Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk [none]
+[debug] [2026-12-21T17:26:59.583Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T17:27:00.120Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk 200
+[debug] [2026-12-21T17:27:00.120Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk {"name":"operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk"}
+[debug] [2026-12-21T17:27:01.728Z] [Provision Firebase App Poller] Retrying task index 0
+[debug] [2026-12-21T17:27:01.729Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:27:01.730Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:27:01.730Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk [none]
+[debug] [2026-12-21T17:27:01.731Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T17:27:02.176Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk 200
+[debug] [2026-12-21T17:27:02.176Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk {"name":"operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk"}
+[debug] [2026-12-21T17:27:05.378Z] [Provision Firebase App Poller] Retrying task index 0
+[debug] [2026-12-21T17:27:05.380Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:27:05.381Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:27:05.382Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk [none]
+[debug] [2026-12-21T17:27:05.383Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T17:27:05.861Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk 200
+[debug] [2026-12-21T17:27:05.861Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk {"name":"operations/workflows/YTQyZThhNTgtMTBhNi00OWNmLWEyYzktZjM1ZTE3ZDc1NDhk","done":true,"response":{"@type":"type.googleapis.com/google.firebase.service.v1alpha.ProvisionFirebaseAppResponse","configMimeType":"application/json","configData":"ewogICJwcm9qZWN0X2luZm8iOiB7CiAgICAicHJvamVjdF9udW1iZXIiOiAiNDU0Mjc5NzM2MzE0IiwKICAgICJwcm9qZWN0X2lkIjogImZ5cC1yZXNxbGluayIsCiAgICAic3RvcmFnZV9idWNrZXQiOiAiZnlwLXJlc3FsaW5rLmZpcmViYXNlc3RvcmFnZS5hcHAiCiAgfSwKICAiY2xpZW50IjogWwogICAgewogICAgICAiY2xpZW50X2luZm8iOiB7CiAgICAgICAgIm1vYmlsZXNka19hcHBfaWQiOiAiMTo0NTQyNzk3MzYzMTQ6YW5kcm9pZDphMTQyNzU5ZWNmNjA5M2VkOTc5MjQzIiwKICAgICAgICAiYW5kcm9pZF9jbGllbnRfaW5mbyI6IHsKICAgICAgICAgICJwYWNrYWdlX25hbWUiOiAicGsuZWR1LnJlc3FsaW5rLnNob3djYXNlIgogICAgICAgIH0KICAgICAgfSwKICAgICAgIm9hdXRoX2NsaWVudCI6IFsKICAgICAgICB7CiAgICAgICAgICAiY2xpZW50X2lkIjogIjQ1NDI3OTczNjMxNC1nNnQ1dTcyaG5oY2h2dTcwbml1Z3A1dWRoODhqdWNjbS5hcHBzLmdvb2dsZXVzZXJjb250ZW50LmNvbSIsCiAgICAgICAgICAiY2xpZW50X3R5cGUiOiAxLAogICAgICAgICAgImFuZHJvaWRfaW5mbyI6IHsKICAgICAgICAgICAgInBhY2thZ2VfbmFtZSI6ICJway5lZHUucmVzcWxpbmsuc2hvd2Nhc2UiLAogICAgICAgICAgICAiY2VydGlmaWNhdGVfaGFzaCI6ICJiODc0ODNiZDE1YzMxNTYzZTk2NjIyNjhmYjA1OTI2N2RjNWJiMzc3IgogICAgICAgICAgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImNsaWVudF9pZCI6ICI0NTQyNzk3MzYzMTQtYWlpMmFzNjBocXNxZHRrOGhrOW9rdGg5amRjbXNrNzguYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLAogICAgICAgICAgImNsaWVudF90eXBlIjogMwogICAgICAgIH0KICAgICAgXSwKICAgICAgImFwaV9rZXkiOiBbCiAgICAgICAgewogICAgICAgICAgImN1cnJlbnRfa2V5IjogIkFJemFTeURva1pyVHBrcUQ1TGIzbGZzMkZqTHJzSjF2TXdXeTdvNCIKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJzZXJ2aWNlcyI6IHsKICAgICAgICAiYXBwaW52aXRlX3NlcnZpY2UiOiB7CiAgICAgICAgICAib3RoZXJfcGxhdGZvcm1fb2F1dGhfY2xpZW50IjogWwogICAgICAgICAgICB7CiAgICAgICAgICAgICAgImNsaWVudF9pZCI6ICI0NTQyNzk3MzYzMTQtYWlpMmFzNjBocXNxZHRrOGhrOW9rdGg5amRjbXNrNzguYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLAogICAgICAgICAgICAgICJjbGllbnRfdHlwZSI6IDMKICAgICAgICAgICAgfQogICAgICAgICAgXQogICAgICAgIH0KICAgICAgfQogICAgfQogIF0sCiAgImNvbmZpZ3VyYXRpb25fdmVyc2lvbiI6ICIxIgp9","appResource":"projects/fyp-resqlink/apps/1:454279736314:android:a142759ecf6093ed979243"}}
+[debug] [2026-12-21T17:27:05.863Z] [provision] Firebase app provisioning completed successfully
+[info] +  Auth providers enabled: email/password, Google sign-in 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/fyp-resqlink/overview
+[debug] [2026-12-21T17:28:23.710Z] ----------------------------------------------------------------------
+[debug] [2026-12-21T17:28:23.733Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\hp\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js apps:sdkconfig ANDROID 1:454279736314:android:a142759ecf6093ed979243 --project fyp-resqlink --out android\app\google-services.json
+[debug] [2026-12-21T17:28:23.734Z] CLI Version:   16.0.1
+[debug] [2026-12-21T17:28:23.735Z] Platform:      win32
+[debug] [2026-12-21T17:28:23.735Z] Node Version:  v26.5.0
+[debug] [2026-12-21T17:28:23.736Z] Detected Agent: codex_cli
+[debug] [2026-12-21T17:28:23.736Z] Time:          Mon Dec 21 2026 22:28:23 GMT+0500 (Pakistan Standard Time)
+[debug] [2026-12-21T17:28:23.737Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-21T17:28:24.310Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-21T17:28:24.312Z] > authorizing via signed-in user (bot35470@gmail.com)
+[debug] [2026-12-21T17:28:24.478Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:28:24.479Z] Checked if tokens are valid: true, expires at: 1797877611065
+[debug] [2026-12-21T17:28:24.485Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/-/androidApps/1:454279736314:android:a142759ecf6093ed979243/config [none]
+[debug] [2026-12-21T17:28:24.486Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/projects/-/androidApps/1:454279736314:android:a142759ecf6093ed979243/config  x-goog-user-project=fyp-resqlink
+[debug] [2026-12-21T17:28:26.147Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/-/androidApps/1:454279736314:android:a142759ecf6093ed979243/config 200
+[debug] [2026-12-21T17:28:26.148Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/-/androidApps/1:454279736314:android:a142759ecf6093ed979243/config {"configFilename":"google-services.json","configFileContents":"ewogICJwcm9qZWN0X2luZm8iOiB7CiAgICAicHJvamVjdF9udW1iZXIiOiAiNDU0Mjc5NzM2MzE0IiwKICAgICJwcm9qZWN0X2lkIjogImZ5cC1yZXNxbGluayIsCiAgICAic3RvcmFnZV9idWNrZXQiOiAiZnlwLXJlc3FsaW5rLmZpcmViYXNlc3RvcmFnZS5hcHAiCiAgfSwKICAiY2xpZW50IjogWwogICAgewogICAgICAiY2xpZW50X2luZm8iOiB7CiAgICAgICAgIm1vYmlsZXNka19hcHBfaWQiOiAiMTo0NTQyNzk3MzYzMTQ6YW5kcm9pZDphMTQyNzU5ZWNmNjA5M2VkOTc5MjQzIiwKICAgICAgICAiYW5kcm9pZF9jbGllbnRfaW5mbyI6IHsKICAgICAgICAgICJwYWNrYWdlX25hbWUiOiAicGsuZWR1LnJlc3FsaW5rLnNob3djYXNlIgogICAgICAgIH0KICAgICAgfSwKICAgICAgIm9hdXRoX2NsaWVudCI6IFsKICAgICAgICB7CiAgICAgICAgICAiY2xpZW50X2lkIjogIjQ1NDI3OTczNjMxNC1nNnQ1dTcyaG5oY2h2dTcwbml1Z3A1dWRoODhqdWNjbS5hcHBzLmdvb2dsZXVzZXJjb250ZW50LmNvbSIsCiAgICAgICAgICAiY2xpZW50X3R5cGUiOiAxLAogICAgICAgICAgImFuZHJvaWRfaW5mbyI6IHsKICAgICAgICAgICAgInBhY2thZ2VfbmFtZSI6ICJway5lZHUucmVzcWxpbmsuc2hvd2Nhc2UiLAogICAgICAgICAgICAiY2VydGlmaWNhdGVfaGFzaCI6ICJiODc0ODNiZDE1YzMxNTYzZTk2NjIyNjhmYjA1OTI2N2RjNWJiMzc3IgogICAgICAgICAgfQogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgImNsaWVudF9pZCI6ICI0NTQyNzk3MzYzMTQtYWlpMmFzNjBocXNxZHRrOGhrOW9rdGg5amRjbXNrNzguYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLAogICAgICAgICAgImNsaWVudF90eXBlIjogMwogICAgICAgIH0KICAgICAgXSwKICAgICAgImFwaV9rZXkiOiBbCiAgICAgICAgewogICAgICAgICAgImN1cnJlbnRfa2V5IjogIkFJemFTeURva1pyVHBrcUQ1TGIzbGZzMkZqTHJzSjF2TXdXeTdvNCIKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJzZXJ2aWNlcyI6IHsKICAgICAgICAiYXBwaW52aXRlX3NlcnZpY2UiOiB7CiAgICAgICAgICAib3RoZXJfcGxhdGZvcm1fb2F1dGhfY2xpZW50IjogWwogICAgICAgICAgICB7CiAgICAgICAgICAgICAgImNsaWVudF9pZCI6ICI0NTQyNzk3MzYzMTQtYWlpMmFzNjBocXNxZHRrOGhrOW9rdGg5amRjbXNrNzguYXBwcy5nb29nbGV1c2VyY29udGVudC5jb20iLAogICAgICAgICAgICAgICJjbGllbnRfdHlwZSI6IDMKICAgICAgICAgICAgfQogICAgICAgICAgXQogICAgICAgIH0KICAgICAgfQogICAgfQogIF0sCiAgImNvbmZpZ3VyYXRpb25fdmVyc2lvbiI6ICIxIgp9"}
+[error] 
+[error] Error: android\app\google-services.json already exists

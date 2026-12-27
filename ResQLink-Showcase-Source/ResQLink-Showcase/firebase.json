@@ -1,0 +1,14 @@
+{
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "ResQLink",
+        "supportEmail": "bot35470@gmail.com",
+        "authorizedRedirectUris": [
+          "https://fyp-resqlink.firebaseapp.com/__/auth/handler"
+        ]
+      }
+    }
+  }
+}
