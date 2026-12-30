@@ -1,10 +1,10 @@
 import 'package:path/path.dart' as paths;
 import 'package:sqflite/sqflite.dart';
 
-class LocalStore {
-  LocalStore._();
+class LocalProfileStore {
+  LocalProfileStore._();
 
-  static final LocalStore instance = LocalStore._();
+  static final LocalProfileStore instance = LocalProfileStore._();
   Database? _database;
 
   Future<void> initialize() async {
@@ -27,7 +27,8 @@ class LocalStore {
     );
   }
 
-  Database get _db => _database ?? (throw StateError('LocalStore not initialized'));
+  Database get _db =>
+      _database ?? (throw StateError('LocalProfileStore not initialized'));
 
   Future<void> saveProfile({
     required String uid,

@@ -1,0 +1,35 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow write: if signedIn() && (
+        request.auth.uid == uid ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    match /requests/{requestId} {
+      allow read, create, update: if signedIn();
+      allow delete: if false;
+    }
+
+    match /inventory/{groupId} {
+      allow read, write: if signedIn();
+    }
+
+    match /events/{eventId} {
+      allow read, create: if signedIn();
+      allow update, delete: if false;
+    }
+
+    match /meta/{docId} {
+      allow read, write: if signedIn();
+    }
+  }
+}
