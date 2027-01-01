@@ -16,7 +16,7 @@ About 10 minutes. It shows every role and the main requirements.
 1. Terminal: `npm run demo:drive -- --drop`. It plays the driver Usman Ali.
 2. App: **Ambulance**, choose a pickup and a hospital, then **Request ambulance**.
 3. The driver accepts, and the vehicle moves on the map in the app, the hospital window and the admin window.
-4. On the way to the hospital the driver loses connection for 20 seconds. The app shows when the vehicle was last seen. Then the kept positions arrive and the map catches up.
+4. On the way to the hospital the driver loses connection for 20 seconds. The app keeps the last position and shows its time. Then the kept positions arrive and the map catches up.
 5. Hospital: **Record arrival** with the case number.
 
 To show the driver's side instead, sign in on a second phone as `driver@resqlink.test`. Use `npm run demo:drive -- --gps` if the phone stays on the table: the script only moves the vehicle and you press the buttons.

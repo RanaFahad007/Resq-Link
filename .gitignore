@@ -27,3 +27,6 @@
 
 # Backend runtime data
 **/backend/uploads/
+
+# Python
+__pycache__/

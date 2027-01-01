@@ -32,6 +32,12 @@ flutter run
 
 The app reaches the API through USB debugging. If you connect a phone or emulator after the start, run `adb reverse tcp:4000 tcp:4000` once. For a phone on Wi-Fi, build with the computer's address: `flutter run --dart-define=API_URL=http://192.168.1.10:4000/api`.
 
+Use a real phone or the standard Android Studio emulator. On LDPlayer the screen can stop updating, even with an empty Flutter app; reopening the app brings it back.
+
+| Find blood | Ambulance on the way | Donor |
+|---|---|---|
+| ![Find blood](docs/screenshots/app-find-blood.png) | ![Ambulance](docs/screenshots/app-ambulance.png) | ![Donor](docs/screenshots/app-donor.png) |
+
 ## Demo accounts
 
 The password is `Demo@1234` for all of them. All people and data are fictional.
@@ -57,6 +63,8 @@ cd ResQLink-Showcase-Source/backend/forecast;  python -m unittest
 cd ResQLink-Showcase-Source/ResQLink-Showcase;  flutter analyze; flutter test
 cd ResQLink-Showcase-Source/admin-web;  npm run typecheck; npm run build
 ```
+
+If Windows opens the Store instead of running `python`, use the full path of your installed `python.exe`.
 
 Stop the demo before `test:emulators`, because both use port 8080. If the demo is running, use `npm test` instead: tests have their own database and do not touch the demo data.
 
