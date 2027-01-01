@@ -1,6 +1,6 @@
 # ResQLink API
 
-Base address `http://localhost:4000/api`. Requests and answers are JSON, except file uploads.
+Base address: `/api` on the address of the site, so `http://localhost:4000/api` on this computer. Requests and answers are JSON, except file uploads.
 
 - **Sign-in:** send `Authorization: Bearer <token>` with the token from `/auth/login` or `/auth/register`.
 - **Errors:** every error has the form `{ "error": { "code", "message", "details" } }`. `message` can be shown to the user.

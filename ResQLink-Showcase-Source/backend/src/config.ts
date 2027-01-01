@@ -6,6 +6,11 @@ export const config = {
   port: Number(env.PORT ?? 4000),
   projectId: env.FIREBASE_PROJECT_ID ?? "demo-resqlink",
   usingEmulator: Boolean(env.FIRESTORE_EMULATOR_HOST),
+  /** Where the portals run. Their pages are served through this server's own address. */
+  portalUrl: env.PORTAL_URL ?? "http://127.0.0.1:3000",
+  /** How many proxies stand in front of this server, such as a host's HTTPS one. */
+  trustProxy: Number(env.TRUST_PROXY ?? 0),
+  /** Other addresses that may call the API. Pages on this server's address always can. */
   webOrigins: (env.WEB_ORIGINS ?? "http://localhost:3000").split(",").map((s) => s.trim()),
   callbackSecret: env.CALLBACK_SECRET ?? "",
   python: env.PYTHON ?? "python",
@@ -16,7 +21,19 @@ export const config = {
   assistantProvider: env.ASSISTANT_PROVIDER ?? "rules",
   pushProvider: env.PUSH_PROVIDER ?? "none",
   osrmUrl: env.OSRM_URL ?? "https://router.project-osrm.org",
+  /** The test gateway would let real people order blood without paying. */
+  testPayments: Boolean(env.FIRESTORE_EMULATOR_HOST) || env.ALLOW_TEST_PAYMENTS === "true",
 };
+
+/** What must be set before real people use this server. Empty means ready. */
+export function liveProblems(c: Pick<typeof config, "usingEmulator" | "callbackSecret" | "smtpUrl" | "mailFrom">) {
+  if (c.usingEmulator) return [];
+  return [
+    ...(c.callbackSecret.length < 32 ? ["CALLBACK_SECRET must be a random text of at least 32 characters."] : []),
+    ...(c.smtpUrl ? [] : ["SMTP_URL is missing, so nobody would receive their verification code."]),
+    ...(c.mailFrom.includes(".local") ? ["MAIL_FROM must be a real address."] : []),
+  ];
+}
 
 /**
  * Demo values the project team still has to agree (specification section 1.6).

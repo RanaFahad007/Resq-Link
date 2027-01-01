@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import '../../domain/entities/entities.dart';
 import '../../domain/repositories/repositories.dart';
@@ -38,7 +39,7 @@ class DeviceLocation implements LocationService {
         ),
       );
     } catch (_) {
-      final last = await Geolocator.getLastKnownPosition();
+      final last = kIsWeb ? null : await Geolocator.getLastKnownPosition();
       if (last != null && DateTime.now().difference(last.timestamp).inMinutes < 5) return _fix(last);
       throw const Failure('Your location was not found. Choose the place on the map.');
     }

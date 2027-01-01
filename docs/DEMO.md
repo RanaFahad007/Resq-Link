@@ -4,12 +4,14 @@ About 10 minutes. It shows every role and the main requirements.
 
 ## Before you start
 
-1. Run `node start-demo.mjs` shortly before the presentation. The sample donor request stays open for 10 minutes after the start.
+1. Run `node start-demo.mjs --fresh` shortly before the presentation. The sample donor request stays open for 10 minutes after the start.
 2. Open the phone app and sign in as `patient@resqlink.test`. The password is always `Demo@1234`.
 3. Open three browser windows, one each for `bank@`, `hospital@` and `admin@resqlink.test`. Each tab keeps its own sign-in.
 4. Keep a terminal open in `ResQLink-Showcase-Source/backend`.
 5. Use a real Android phone with USB debugging, or the standard Android Studio emulator. Do not present on LDPlayer: its screen stops updating after some page changes, even with an empty Flutter app.
 6. Map pictures need internet. Open each map once beforehand so they load faster.
+
+People in the audience can join from their own phones on the same Wi-Fi: see "Same Wi-Fi" in the start window, and add `/app/` for the app. University Wi-Fi often blocks this, so a phone hotspot is safer. Try it beforehand.
 
 ## 1. Ambulance (FR06, FR07, N04)
 
@@ -57,4 +59,4 @@ Short of time? Order `OR-1031` is already paid and waiting for review.
 | The screen stops responding on LDPlayer | Close and reopen the app. Nothing is lost, because the data is on the server |
 | The map is grey | No internet. Tracking and status still work |
 | No donor can be found | Offers ended after 10 minutes. Make a new request |
-| Anything else | Ctrl+C, then start the demo again. It takes about a minute |
+| Anything else | Ctrl+C, then start it again with `--fresh`. It takes under a minute |

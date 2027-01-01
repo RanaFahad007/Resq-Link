@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { z } from "zod";
 import { allow, signedIn } from "../auth.js";
-import { policy } from "../config.js";
-import { badRequest, conflict, forbidden, notFound } from "../errors.js";
+import { config, policy } from "../config.js";
+import { ApiError, badRequest, conflict, forbidden, notFound } from "../errors.js";
 import { type Actor, SYSTEM, actorOf, audit, nextNumber, notify } from "../events.js";
 import { col, db, find, list } from "../firebase.js";
 import { gateway, sandbox, sign, validSignature } from "../gateway.js";
@@ -76,6 +76,9 @@ function reserve(lots: Lot[], units: number): Reservation[] | null {
 
 /** Holds stock and opens a payment. Two buyers of the last unit cannot both succeed (N02). */
 export async function placeOrder(patient: User, input: PlaceOrder) {
+  if (gateway.isTest && !config.testPayments) {
+    throw new ApiError(503, "payments_off", "Online payment is not available yet. Please phone the blood bank to order.");
+  }
   const file = await find<{ ownerId: string }>(col.uploads.doc(input.requisitionId));
   if (!file || file.ownerId !== patient.id) throw badRequest("Upload the hospital requisition first.");
   if (input.method === "delivery" && !input.destination) throw badRequest("Choose where the blood should be delivered.");

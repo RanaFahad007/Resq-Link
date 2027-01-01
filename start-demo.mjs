@@ -1,26 +1,33 @@
 /**
- * Starts the whole demonstration on this computer and stops it again with Ctrl+C:
- * the local database, the API, sample data and the web portals.
+ * Runs all of ResQLink on this computer and stops it again with Ctrl+C: the
+ * local database, the API, the web portals and the browser version of the app.
  *
- *   node start-demo.mjs            every start begins with fresh sample data
- *   node start-demo.mjs --rebuild  also rebuilds the web portals after a code change
+ *   node start-demo.mjs            continues with the accounts and orders of the last run
+ *   node start-demo.mjs --fresh    forgets them and starts again with sample data
+ *   node start-demo.mjs --rebuild  also rebuilds the pages after a code change
  */
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { connect } from "node:net";
+import { networkInterfaces } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const source = join(fileURLToPath(new URL(".", import.meta.url)), "ResQLink-Showcase-Source");
 const backend = join(source, "backend");
 const web = join(source, "admin-web");
+const saved = join(backend, ".local-data");
 const windows = process.platform === "win32";
 const children = [];
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const say = (text) => console.log(`\n> ${text}`);
 
-function stop(code = 0) {
+let stopping = false;
+async function stop(code = 0) {
+  if (stopping) return;
+  stopping = true;
+  if (ready) { console.log("\nSaving and stopping..."); await save(); }
   for (const child of children) {
     if (child.exitCode !== null) continue;
     if (windows) spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" });
@@ -30,7 +37,20 @@ function stop(code = 0) {
 }
 process.on("SIGINT", () => stop());
 process.on("SIGTERM", () => stop());
-const fail = (text) => { console.error(`\n${text}`); stop(1); };
+process.on("SIGHUP", () => stop()); // the window was closed
+const fail = (text) => { if (!stopping) console.error(`\n${text}`); void stop(1); };
+
+/** Writes the local database to disk, replacing the last copy only once the new one is complete. */
+let ready = false;
+async function save() {
+  try {
+    mkdirSync(saved, { recursive: true });
+    const answer = await fetch("http://127.0.0.1:4400/_admin/export", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: saved, initiatedBy: "start-demo" }), signal: AbortSignal.timeout(20_000) });
+    if (!answer.ok) throw new Error(await answer.text());
+  } catch (error) {
+    console.error(`The latest changes could not be saved: ${error.message}`);
+  }
+}
 
 const works = (command) => spawnSync(command, { shell: true, stdio: "ignore" }).status === 0;
 const open = (port) => new Promise((done) => {
@@ -41,9 +61,12 @@ function run(command, cwd) {
   if (spawnSync(command, { cwd, shell: true, stdio: "inherit" }).status !== 0) fail(`This step failed: ${command}`);
 }
 
-/** Starts a program that keeps running. `show` picks the lines worth reading. */
-function start(name, command, cwd, show) {
-  const child = spawn(command, { cwd, shell: true, detached: !windows, stdio: ["ignore", "pipe", "pipe"] });
+/**
+ * Starts a program that keeps running. `show` picks the lines worth reading.
+ * An `apart` program does not see Ctrl+C itself, so it can still save first.
+ */
+function start(name, command, cwd, show, apart = false) {
+  const child = spawn(command, { cwd, shell: true, detached: apart || !windows, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
   children.push(child);
   let recent = "";
   const read = (data) => {
@@ -85,38 +108,47 @@ if (!existsSync(env)) {
     .replace(/^PYTHON=.*$/m, `PYTHON=${(python ?? "python").replaceAll("\\", "/")}`);
   writeFileSync(env, text);
 }
-if (!existsSync(join(web, ".env.local"))) copyFileSync(join(web, ".env.example"), join(web, ".env.local"));
 for (const folder of [backend, web]) {
   if (!existsSync(join(folder, "node_modules"))) { say(`Installing packages in ${folder}`); run("npm ci --no-audit --no-fund", folder); }
 }
 
 // --- Start ---
 say("Starting the local database (the first start downloads it)");
-start("database", `${firebase} emulators:start --only firestore --project demo-resqlink`, backend, (line) => /error|download/i.test(line));
+const resume = !process.argv.includes("--fresh") && existsSync(join(saved, "firebase-export-metadata.json"));
+start("database", `${firebase} emulators:start --only firestore --project demo-resqlink${resume ? " --import .local-data" : ""}`, backend, (line) => /error|download/i.test(line), true);
 await until("The database", () => open(8080), 300);
 
-say("Adding sample data");
-run("npm run -s seed", backend);
+if (resume) say("Continuing with the data of the last run (--fresh starts again)");
+else { say("Adding sample data"); run("npm run -s seed", backend); }
+ready = true;
+setInterval(() => void (stopping || save()), 120_000);
 
 start("api", "npm run -s start", backend, () => true);
 await until("The API", () => answers("http://localhost:4000/api/health"), 60);
 
-if (process.argv.includes("--rebuild") || !existsSync(join(web, ".next", "BUILD_ID"))) { say("Building the web portals"); run("npm run build", web); }
+const rebuild = process.argv.includes("--rebuild");
+if (rebuild || !existsSync(join(web, ".next", "BUILD_ID"))) { say("Building the web portals"); run("npm run build", web); }
+if (rebuild || !existsSync(join(backend, "public", "app", "index.html"))) {
+  if (works("flutter --version")) run("node build-app.mjs", join(source, ".."));
+  else console.warn("Flutter was not found, so the browser version of the app is not available.");
+}
 start("web", "npm run -s start", web, (line) => /error/i.test(line));
-await until("The web portals", () => answers("http://localhost:3000/login"), 60);
+await until("The web portals", () => answers("http://localhost:4000/login"), 60);
 
-// Phones and emulators reach this computer's API through USB debugging.
+// A phone connected by USB reaches this computer as its own port 4000.
 let devices = [];
 try {
   devices = execFileSync("adb", ["devices"], { encoding: "utf8" }).split(/\r?\n/).slice(1).filter((l) => l.endsWith("\tdevice")).map((l) => l.split("\t")[0]);
   for (const device of devices) execFileSync("adb", ["-s", device, "reverse", "tcp:4000", "tcp:4000"], { stdio: "ignore" });
 } catch { /* adb is only needed for the phone app */ }
 
+const nearby = Object.values(networkInterfaces()).flat().filter((n) => n.family === "IPv4" && !n.internal).map((n) => `http://${n.address}:4000`);
 say(`ResQLink is running.
 
-  Web portals   http://localhost:3000   (admin, blood bank and hospital accounts)
-  API           http://localhost:4000/api
-  Phone app     ${devices.length ? `connected for ${devices.join(", ")}` : "no device found. Connect one, then run: adb reverse tcp:4000 tcp:4000"}
+  On this computer   http://localhost:4000       administrators, blood banks and hospitals
+                     http://localhost:4000/app/  patients, donors and drivers
+  Same Wi-Fi         ${nearby.join("  or  ") || "not connected"}
+  Android over USB   ${devices.length ? `connected for ${devices.join(", ")}` : "no device found. Connect one, then run: adb reverse tcp:4000 tcp:4000"}
 
   Email codes for new accounts appear in this window.
   Press Ctrl+C to stop everything.

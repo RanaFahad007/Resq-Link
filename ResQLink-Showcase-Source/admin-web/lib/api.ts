@@ -1,5 +1,6 @@
-const BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api").replace(/\/$/, "");
-export const SOCKET_URL = BASE.replace(/\/api$/, "");
+// The API answers on the same address as these pages, whatever that address is.
+const BASE = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/$/, "");
+export const SOCKET_URL = BASE.replace(/\/api$/, "") || undefined;
 const KEY = "resqlink.token";
 
 // Kept for this browser tab only, so closing the tab on a shared PC signs out.

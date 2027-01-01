@@ -65,8 +65,9 @@ export const allow =
 /** Small in-memory limiter for sign-in and code checks. One backend process is assumed. */
 const attempts = new Map<string, { count: number; until: number }>();
 export function limit(key: string, max = 10, minutes = 10) {
-  const entry = attempts.get(key);
   const time = Date.now();
+  if (attempts.size > 10_000) for (const [k, e] of attempts) if (e.until < time) attempts.delete(k);
+  const entry = attempts.get(key);
   if (!entry || entry.until < time) {
     attempts.set(key, { count: 1, until: time + minutes * 60_000 });
     return;

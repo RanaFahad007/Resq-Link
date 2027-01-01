@@ -227,3 +227,7 @@ td small { display: block; color: var(--muted); font-size: 13px; }
   .timeline li { flex-direction: column; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: 0.01ms !important; } }
+
+.get-app { display: grid; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.get-app p { margin: 0; font-size: 13px; }
+

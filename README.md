@@ -4,7 +4,7 @@ Ambulance requests, blood orders and donor matching for Lahore, as one connected
 
 | Part | Folder | Used by |
 |---|---|---|
-| Phone app (Flutter) | `ResQLink-Showcase-Source/ResQLink-Showcase` | Patients, donors, drivers, blood bank staff |
+| App for Android and browsers (Flutter) | `ResQLink-Showcase-Source/ResQLink-Showcase` | Patients, donors, drivers, blood bank staff |
 | Web portals (Next.js) | `ResQLink-Showcase-Source/admin-web` | Administrators, blood banks, hospitals |
 | API (Node.js, Express, TypeScript) | `ResQLink-Showcase-Source/backend` | The app and the portals |
 | Demand forecast (Python) | `ResQLink-Showcase-Source/backend/forecast` | Started by the API |
@@ -21,16 +21,23 @@ You need Node.js 20+, Java 21 and Python 3. For the phone app you also need Flut
 node start-demo.mjs
 ```
 
-This starts a local database, adds sample data, and starts the API and the web portals. Every start begins with fresh data, so accounts you register are gone after a restart. Ctrl+C stops everything.
+This starts a local database, adds sample data, and starts the API and the web portals. Ctrl+C saves the data and stops everything, and the next start continues with it. `node start-demo.mjs --fresh` starts again with sample data, and `--rebuild` is needed after a code change.
 
-Then open http://localhost:3000, and start the phone app:
+Then open:
+
+- http://localhost:4000 for administrators, blood banks and hospitals
+- http://localhost:4000/app/ for patients, donors and drivers, in any browser
+
+Other devices on the same Wi-Fi use the address that the start window shows. Browsers give GPS only to `https://` addresses, so on Wi-Fi choose places by hand or use the Android app.
+
+To work on the phone app itself:
 
 ```powershell
 cd ResQLink-Showcase-Source/ResQLink-Showcase
 flutter run
 ```
 
-The app reaches the API through USB debugging. If you connect a phone or emulator after the start, run `adb reverse tcp:4000 tcp:4000` once. For a phone on Wi-Fi, build with the computer's address: `flutter run --dart-define=API_URL=http://192.168.1.10:4000/api`.
+It reaches the server through USB debugging. If you connect a phone or emulator after the start, run `adb reverse tcp:4000 tcp:4000` once. To make an installable app for other phones, run `node build-app.mjs http://ADDRESS:4000` with the address from the start window.
 
 Use a real phone or the standard Android Studio emulator. On LDPlayer the screen can stop updating, even with an empty Flutter app; reopening the app brings it back.
 
@@ -87,4 +94,5 @@ The forecast uses generated history, and the page says so. Limits such as 90 day
 - [docs/DEMO.md](docs/DEMO.md): presentation script
 - [docs/API.md](docs/API.md): API reference
 - [docs/TRACEABILITY.md](docs/TRACEABILITY.md): each requirement with its screen and test
+- [docs/GO-LIVE.md](docs/GO-LIVE.md): putting it online for real users
 - [docs/OWNER-INPUTS.md](docs/OWNER-INPUTS.md): what is needed to connect real services

@@ -5,12 +5,11 @@ One Next.js app with three portals: `/admin`, `/bank` and `/hospital`. After sig
 Start everything with `node start-demo.mjs` in the repository root. To work on the portals only, with the API already running:
 
 ```powershell
-Copy-Item .env.example .env.local
 npm install
 npm run dev
 ```
 
-`NEXT_PUBLIC_API_URL` in `.env.local` is the API address. It is fixed when the app is built, so build again after changing it.
+`npm run dev` opens on port 3000 and calls the API on port 4000. The built portals are served through the API's own address, so they work from any address without a setting.
 
 | Path | Content |
 |---|---|

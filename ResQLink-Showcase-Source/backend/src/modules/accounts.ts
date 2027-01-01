@@ -186,7 +186,7 @@ accounts.post("/auth/register", async (req, res) => {
       role: z.enum(["patient", "donor", "driver", "bank"]),
     })
     .parse(req.body);
-  limit(`register:${req.ip}`, 20, 60);
+  limit(`register:${req.ip}`, 100, 60); // a whole campus can share one address
   const user = await createUser(input);
   await startChallenge(user, "verify");
   res.status(201).json({ token: await createSession(user.id), user: publicUser(user) });
@@ -196,6 +196,7 @@ accounts.post("/auth/login", async (req, res) => {
   const input = z.object({ email: s.email, password: z.string().min(1).max(128) }).parse(req.body);
   const key = `login:${input.email}`;
   limit(key);
+  limit(`login:${req.ip}`, 300);
   const user = await findByEmail(input.email);
   if (!user || !user.passwordHash || !(await checkPassword(input.password, user.passwordHash))) {
     throw unauthorized("Those sign-in details do not match an account.");

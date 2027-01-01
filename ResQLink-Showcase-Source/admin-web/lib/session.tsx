@@ -54,7 +54,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   const userId = user?.id, bankId = user?.bankId;
   useEffect(() => {
     if (!userId) return;
-    const socket: Socket = io(SOCKET_URL, { auth: { token: token.get() } });
+    const socket: Socket = io(SOCKET_URL ?? window.location.origin, { auth: { token: token.get() } });
     socket.on("connect", () => { setLive(true); listeners.current.forEach((fn) => fn("reconnect", {})); });
     socket.on("disconnect", (reason) => { setLive(false); if (reason === "io server disconnect") void refresh(); });
     socket.onAny((event, payload) => listeners.current.forEach((fn) => fn(event, payload ?? {})));

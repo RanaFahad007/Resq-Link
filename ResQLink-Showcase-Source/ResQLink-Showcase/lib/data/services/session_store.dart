@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'browser_storage_stub.dart' if (dart.library.js_interop) 'browser_storage.dart';
 
 /// Keeps the session in the phone's encrypted storage.
 abstract interface class SessionStore {
@@ -12,6 +14,7 @@ class SecureSessionStore implements SessionStore {
 
   @override
   Future<String?> read(String key) async {
+    if (kIsWeb) return readBrowser(key);
     try {
       return await _storage.read(key: key);
     } catch (_) {
@@ -22,6 +25,8 @@ class SecureSessionStore implements SessionStore {
   }
 
   @override
-  Future<void> write(String key, String? value) =>
-      value == null ? _storage.delete(key: key) : _storage.write(key: key, value: value);
+  Future<void> write(String key, String? value) async {
+    if (kIsWeb) return writeBrowser(key, value);
+    await (value == null ? _storage.delete(key: key) : _storage.write(key: key, value: value));
+  }
 }
