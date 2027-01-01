@@ -1,28 +1,22 @@
-﻿# ResQLink Admin Web
+# ResQLink web portals
 
-Standalone Next.js command center for the ResQLink platform. This project lives outside the Flutter showcase app and is intended for web administration only.
+One Next.js app with three portals: `/admin`, `/bank` and `/hospital`. After sign-in each account opens its own portal, and the API checks the role again on every request.
 
-## Run locally
+Start everything with `node start-demo.mjs` in the repository root. To work on the portals only, with the API already running:
 
 ```powershell
-cd admin-web
 Copy-Item .env.example .env.local
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000. The dashboard uses clearly labelled sample data until `NEXT_PUBLIC_RESQLINK_API_URL` points to a reachable API. The Flutter showcase has no backend connection today, so sample records are shown on first run.
+`NEXT_PUBLIC_API_URL` in `.env.local` is the API address. It is fixed when the app is built, so build again after changing it.
 
-## API contract expected by the web panel
+| Path | Content |
+|---|---|
+| `app/` | Sign-in page and one route for each portal |
+| `views/` | The screens of each portal |
+| `components/` | Tables, forms, charts, map and navigation |
+| `lib/` | API calls, session and live updates, number and date formats |
 
-All paths are relative to the configured API base and use same-origin/cross-origin cookies (`credentials: include`). The API should apply admin authorization to every route.
-
-- `GET /admin/users` → `Member[]`
-- `GET /admin/requests` → `Emergency[]`
-- `GET /admin/inventory` → `Inventory[]`
-- `GET /admin/audit` → `Audit[]`
-- `PATCH /admin/users/:id/status` body `{ "status": "Active" | "Suspended" }`
-- `PATCH /admin/requests/:id/status` body `{ "status": "Fulfilled" | "In review" }`
-- `PUT /admin/inventory/:bloodGroup` body `{ "units": number }`
-
-See `lib/api.ts` for response types and example records. Configure `NEXT_PUBLIC_RESQLINK_API_URL` in `.env.local` (for example `http://localhost:8080/api`). Enable credentialed CORS and secure admin authentication on the API before connecting a production service. The panel never stores admin credentials.
+The session token is kept in `sessionStorage`, so closing the tab signs out.
