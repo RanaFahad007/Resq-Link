@@ -1,12 +1,30 @@
-# ResQLink Showcase
+# ResQLink phone app
 
-ResQLink is a Flutter app for ambulance requests, blood donation and related services. It initializes Firebase at startup and uses Firebase Authentication and Cloud Firestore. Use a test Firebase project and fictional data when demonstrating the app.
+Flutter app for patients, donors, drivers and blood bank staff. One account has one role, and the app opens the matching home screen.
 
-## Development
+Start the API first with `node start-demo.mjs` in the repository root. Then:
 
-Run these commands from this directory with Flutter and the Android toolchain installed.
+```powershell
+flutter pub get
+flutter run
+```
 
-    flutter pub get
-    flutter analyze
-    flutter test
-    flutter build apk --release
+| Setting | Meaning |
+|---|---|
+| `--dart-define=API_URL=http://192.168.1.10:4000/api` | API address. The default `localhost` needs `adb reverse tcp:4000 tcp:4000` |
+| `--dart-define=FIREBASE=true` | Shows Google and phone sign-in and turns on background push. Needs the real Firebase project |
+
+```powershell
+flutter analyze
+flutter test
+flutter build apk --debug
+```
+
+| Folder | Content |
+|---|---|
+| `lib/domain` | Data types and the interfaces the screens use |
+| `lib/data` | API, live updates, GPS, stored session |
+| `lib/presentation` | View models and screens |
+| `lib/core` | Theme, shared widgets, settings |
+
+`android/gradle.properties` turns off Kotlin's incremental cache because it fails on Windows when the project and the package cache are on different drives. A release build for the Play Store still needs the owner's signing key.

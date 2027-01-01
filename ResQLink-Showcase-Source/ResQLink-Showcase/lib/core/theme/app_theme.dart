@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class AppColors {
   AppColors._();
@@ -36,6 +36,14 @@ class AppTheme {
       seedColor: AppColors.red,
       primary: AppColors.red,
       surface: AppColors.white,
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: AppColors.white,
+      foregroundColor: AppColors.ink,
+      surfaceTintColor: Colors.transparent,
+      scrolledUnderElevation: 1.5,
+      shadowColor: Color(0x33000000),
+      titleTextStyle: TextStyle(color: AppColors.ink, fontSize: 20, fontWeight: FontWeight.w700),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,

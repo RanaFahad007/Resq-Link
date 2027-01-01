@@ -1,12 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 
-Text txt(
-  String text, [
-  double size = 14,
-  Color color = AppColors.ink,
-  int weight = 5,
-]) => Text(
+Text txt(String text, [double size = 14, Color color = AppColors.ink, int weight = 5]) => Text(
   text,
   style: TextStyle(
     fontSize: size,
@@ -21,18 +16,11 @@ Widget desc(String text) => txt(text, 14, AppColors.muted, 4);
 
 Widget pageTitle(String heading, String subtitle) => Column(
   crossAxisAlignment: CrossAxisAlignment.start,
-  children: [
-    txt(heading, 29, AppColors.ink, 8),
-    AppSpacing.small,
-    desc(subtitle),
-    AppSpacing.space,
-  ],
+  children: [txt(heading, 29, AppColors.ink, 8), AppSpacing.small, desc(subtitle), AppSpacing.space],
 );
 
-Widget sectionHeader(String label) => Padding(
-  padding: const EdgeInsets.only(top: 22, bottom: 12),
-  child: txt(label, 18, AppColors.ink, 8),
-);
+Widget sectionHeader(String label) =>
+    Padding(padding: const EdgeInsets.only(top: 22, bottom: 12), child: txt(label, 18, AppColors.ink, 8));
 
 Widget statusBadge(String text, [Color color = AppColors.teal]) => Align(
   alignment: Alignment.centerLeft,
@@ -56,37 +44,24 @@ Widget iconSymbol(IconData icon, Color color, [double size = 46]) => Container(
   child: Icon(icon, size: size * .55, color: color),
 );
 
-Widget panelCard(
-  List<Widget> items, {
-  Color color = AppColors.white,
-  double pad = 16,
-  VoidCallback? tap,
-}) => Material(
-  color: color,
-  shape: RoundedRectangleBorder(
-    borderRadius: appRadius(),
-    side: BorderSide(color: color == AppColors.white ? AppColors.line : color),
-  ),
-  clipBehavior: Clip.antiAlias,
-  child: InkWell(
-    onTap: tap,
-    child: Padding(
-      padding: EdgeInsets.all(pad),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: items,
+Widget panelCard(List<Widget> items, {Color color = AppColors.white, double pad = 16, VoidCallback? tap}) =>
+    Material(
+      color: color,
+      shape: RoundedRectangleBorder(
+        borderRadius: appRadius(),
+        side: BorderSide(color: color == AppColors.white ? AppColors.line : color),
       ),
-    ),
-  ),
-);
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: tap,
+        child: Padding(
+          padding: EdgeInsets.all(pad),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: items),
+        ),
+      ),
+    );
 
-Widget infoTile(
-  IconData icon,
-  Color color,
-  String name,
-  String subtitle, [
-  VoidCallback? tap,
-]) => Padding(
+Widget infoTile(IconData icon, Color color, String name, String subtitle, [VoidCallback? tap]) => Padding(
   padding: const EdgeInsets.only(bottom: 10),
   child: panelCard(
     [
@@ -106,8 +81,7 @@ Widget infoTile(
               ],
             ),
           ),
-          if (tap != null)
-            const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
+          if (tap != null) const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
         ],
       ),
     ],
@@ -139,11 +113,8 @@ Widget primaryAction(
   ),
 );
 
-Widget textLink(
-  String label,
-  VoidCallback onPressed, [
-  Color color = AppColors.blue,
-]) => TextButton(onPressed: onPressed, child: txt(label, 14, color, 7));
+Widget textLink(String label, VoidCallback onPressed, [Color color = AppColors.blue]) =>
+    TextButton(onPressed: onPressed, child: txt(label, 14, color, 7));
 
 Widget dataRow(String label, String value) => Padding(
   padding: const EdgeInsets.symmetric(vertical: 7),
@@ -154,31 +125,19 @@ Widget dataRow(String label, String value) => Padding(
       AppSpacing.gap,
       Expanded(
         flex: 6,
-        child: Align(
-          alignment: Alignment.centerRight,
-          child: txt(value, 14, AppColors.ink, 7),
-        ),
+        child: Align(alignment: Alignment.centerRight, child: txt(value, 14, AppColors.ink, 7)),
       ),
     ],
   ),
 );
 
-Widget chipOptions(
-  List<String> list,
-  String current,
-  ValueChanged<String> onSelect,
-) => Wrap(
+Widget chipOptions(List<String> list, String current, ValueChanged<String> onSelect) => Wrap(
   spacing: 8,
   runSpacing: 2,
   children: [
     for (final item in list)
       ChoiceChip(
-        label: txt(
-          item,
-          14,
-          item == current ? AppColors.white : AppColors.ink,
-          7,
-        ),
+        label: txt(item, 14, item == current ? AppColors.white : AppColors.ink, 7),
         showCheckmark: false,
         selected: item == current,
         onSelected: (_) => onSelect(item),
@@ -190,12 +149,7 @@ Widget chipOptions(
   ],
 );
 
-Widget unitStepper(
-  int value,
-  ValueChanged<int> onChanged, {
-  int min = 1,
-  int max = 8,
-}) => Row(
+Widget unitStepper(int value, ValueChanged<int> onChanged, {int min = 1, int max = 8}) => Row(
   children: [
     IconButton.filledTonal(
       tooltip: 'Decrease',
@@ -224,11 +178,7 @@ Widget brandLogo() => Row(
     Container(
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(color: AppColors.red, borderRadius: appRadius(11)),
-      child: const Icon(
-        Icons.monitor_heart_rounded,
-        color: AppColors.white,
-        size: 23,
-      ),
+      child: const Icon(Icons.monitor_heart_rounded, color: AppColors.white, size: 23),
     ),
     const SizedBox(width: 8),
     txt('ResQ', 21, AppColors.ink, 9),
@@ -263,10 +213,7 @@ Widget bannerCard(
           width: 200,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(
-              color: Colors.white.withValues(alpha: .055),
-              width: 35,
-            ),
+            border: Border.all(color: Colors.white.withValues(alpha: .055), width: 35),
           ),
         ),
       ),
@@ -277,14 +224,7 @@ Widget bannerCard(
           children: [
             Row(
               children: [
-                Expanded(
-                  child: txt(
-                    label.toUpperCase(),
-                    12,
-                    const Color(0xffddedff),
-                    7,
-                  ),
-                ),
+                Expanded(child: txt(label.toUpperCase(), 12, const Color(0xffddedff), 7)),
                 Icon(icon, color: AppColors.white, size: 29),
               ],
             ),

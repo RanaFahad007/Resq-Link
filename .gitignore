@@ -11,6 +11,8 @@
 
 # Machine-specific and secret files
 **/android/local.properties
+**/android/.gradle/
+**/android/.kotlin/
 **/.env
 **/.env.local
 **/*service-account*.json
@@ -25,4 +27,3 @@
 
 # Backend runtime data
 **/backend/uploads/
-**/backend/.emulator-data/
