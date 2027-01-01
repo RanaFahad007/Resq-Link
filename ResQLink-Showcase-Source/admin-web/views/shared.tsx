@@ -20,9 +20,9 @@ const STAGE: Record<string, number> = { searching: 0, offered: 0, no_vehicle: 0,
 export function TripCard({ id }: { id: string }) {
   const { listen } = useSession();
   const { data, error, reload } = useLive<{ trip: Trip; events: AuditEvent[] }>(`/trips/${id}`, ["trip"]);
-  const [moved, setMoved] = useState<{ fix: Fix; etaMin?: number } | null>(null);
+  const [moved, setMoved] = useState<{ fix: Fix } | null>(null);
   const [, tick] = useState(0);
-  useEffect(() => listen((event, p) => { if (event === "trip:fix" && p.tripId === id) setMoved(p as unknown as { fix: Fix; etaMin?: number }); }), [listen, id]);
+  useEffect(() => listen((event, p) => { if (event === "trip:fix" && p.tripId === id) setMoved(p as unknown as { fix: Fix }); }), [listen, id]);
   useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 15_000); return () => clearInterval(t); }, []);
   const trip = data?.trip;
   const fix = moved && (!trip?.lastFix || moved.fix.at > trip.lastFix.at) ? moved.fix : trip?.lastFix;
@@ -32,7 +32,7 @@ export function TripCard({ id }: { id: string }) {
     <Steps steps={trip.kind === "delivery" ? ["Requested", "Courier assigned", "At blood bank", "On the way", "Delivered"] : MILESTONES} at={trip.state === "completed" ? 5 : STAGE[trip.state] ?? 0} />
     <LiveMap route={trip.route} pins={[{ ...trip.pickup, label: `Pickup: ${trip.pickup.address}`, kind: "start" }, { ...trip.destination, label: `Destination: ${trip.destination.address}`, kind: "end" }, ...(fix && moving ? [{ lat: fix.lat, lng: fix.lng, label: `${trip.plate ?? "Vehicle"}, ${when(fix.at)}`, kind: "vehicle" as const }] : [])]} />
     {moving && age !== null && age >= 2 && <p className="hint">Last location is {age} minutes old. The driver’s phone may be offline.</p>}
-    <Facts items={[["Status", <Status key="s" value={trip.state} />], ["Patient", trip.patientName], ["Driver", trip.driverName], ["Driver phone", trip.driverPhone && <a key="p" href={`tel:${trip.driverPhone}`}>{trip.driverPhone}</a>], ["Vehicle", trip.plate], ["Last location", fix && when(fix.at)], ["Arrival", moving && (moved?.etaMin ?? trip.etaMin) !== undefined ? `About ${moved?.etaMin ?? trip.etaMin} min (${trip.etaSource === "road" ? "road route, no live traffic" : "straight-line estimate"})` : undefined], ["Pickup", trip.pickup.address], ["Destination", trip.destination.address]]} />
+    <Facts items={[["Status", <Status key="s" value={trip.state} />], ["Patient", trip.patientName], ["Driver", trip.driverName], ["Driver phone", trip.driverPhone && <a key="p" href={`tel:${trip.driverPhone}`}>{trip.driverPhone}</a>], ["Vehicle", trip.plate], ["Last location", fix && when(fix.at)], ["Arrival", moving && trip.etaMin !== undefined ? `About ${trip.etaMin} min (${trip.etaSource === "road" ? "road route, no live traffic" : "straight-line estimate"})` : undefined], ["Pickup", trip.pickup.address], ["Destination", trip.destination.address]]} />
   </>}</Ready>;
 }
 

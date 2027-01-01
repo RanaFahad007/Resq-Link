@@ -40,7 +40,6 @@ class _TripMapState extends State<TripMap> {
   late final StreamSubscription<LiveEvent> _sub;
   late final Timer _clock;
   LocationFix? _fix;
-  int? _eta;
 
   @override
   void initState() {
@@ -49,10 +48,7 @@ class _TripMapState extends State<TripMap> {
       if (e.name != 'trip:fix' || e.data['tripId'] != widget.trip.id || e.data['fix'] == null) return;
       final fix = LocationFix.fromJson(Json.from(e.data['fix'] as Map));
       if (_fix != null && !fix.at.isAfter(_fix!.at)) return;
-      setState(() {
-        _fix = fix;
-        _eta = (e.data['etaMin'] as num?)?.round();
-      });
+      setState(() => _fix = fix);
     });
     _clock = Timer.periodic(const Duration(seconds: 15), (_) => setState(() {}));
   }
@@ -70,7 +66,7 @@ class _TripMapState extends State<TripMap> {
     final stored = trip.lastFix;
     final fix = _fix != null && (stored == null || _fix!.at.isAfter(stored.at)) ? _fix : stored;
     final age = fix == null ? 0 : DateTime.now().difference(fix.at).inMinutes;
-    final eta = _eta ?? trip.etaMin;
+    final eta = trip.etaMin;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

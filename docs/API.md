@@ -69,7 +69,7 @@ Connect with `auth: { token }`. The server chooses what each connection receives
 | Event | Content |
 |---|---|
 | `changed` | `{ entity, id }`. Read the record again through the API |
-| `trip:fix` | `{ tripId, fix: { lat, lng, at }, etaMin }` |
+| `trip:fix` | `{ tripId, fix: { lat, lng, at } }`. The arrival time comes from the trip |
 | `notification` | The new notification |
 
 `GET /health` answers without sign-in.

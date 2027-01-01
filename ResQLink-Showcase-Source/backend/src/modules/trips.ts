@@ -5,7 +5,7 @@ import { policy } from "../config.js";
 import { badRequest, conflict, forbidden } from "../errors.js";
 import { type Actor, SYSTEM, actorOf, audit, nextNumber, notify } from "../events.js";
 import { col, db, find, list } from "../firebase.js";
-import { type Point, distanceKm, estimateRoute, hashOf, near, roadRoute } from "../geo.js";
+import { type Point, distanceKm, hashOf, near, roadRoute } from "../geo.js";
 import { emitChanged, emitFix } from "../realtime.js";
 import * as s from "../schemas.js";
 import type { Bank, Fix, Order, Place, Trip, TripState, User, Vehicle } from "../types.js";
@@ -218,6 +218,7 @@ async function refreshRoute(trip: Trip) {
     etaAt: now(),
   };
   await col.trips.doc(trip.id).update(update);
+  trip.etaMin = route.etaMin;
   emitChanged("trip", trip.id, audience(trip));
 }
 
@@ -250,9 +251,8 @@ export async function recordFixes(driver: User, tripId: string, fixes: Fix[]) {
     }
     return trip;
   });
-  // A quick estimate goes out with every fix; the road route is refreshed less often.
-  const quick = estimateRoute(trip.lastFix!, target(trip));
-  emitFix(tripId, { fix: trip.lastFix, etaMin: quick.etaMin }, audience(trip));
+  // The position goes out with every fix; the route and arrival time are refreshed less often.
+  emitFix(tripId, { fix: trip.lastFix }, audience(trip));
   if (!trip.etaAt || Date.now() - Date.parse(trip.etaAt) > 20_000) {
     void refreshRoute(trip).catch((e) => console.error("Route refresh:", e.message));
   }

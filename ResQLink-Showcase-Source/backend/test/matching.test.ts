@@ -1,6 +1,8 @@
-import type { Server } from "node:http";
+import { createServer, type Server } from "node:http";
+import type { AddressInfo } from "node:net";
 import { io } from "socket.io-client";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { config } from "../src/config.js";
 import { col } from "../src/firebase.js";
 import { coveringPrefixes, distanceKm, hashOf } from "../src/geo.js";
 import { answer } from "../src/modules/assistant.js";
@@ -161,6 +163,30 @@ describe("trip tracking (FR07, N04)", () => {
     const stranger = await member("patient");
     expect((await stranger.call("GET", `/trips/${trip.id}`)).status).toBe(403);
     expect((await (await driverAt(31.5, 74.3)).call("POST", `/trips/${trip.id}/fixes`, { fixes: [newest] })).status).toBe(403);
+  });
+
+  it("tells everyone the same arrival time, taken from the road service", async () => {
+    const patient = await member("patient");
+    const driver = await driverAt(31.485, 74.32);
+    const { body: trip } = await patient.call("POST", "/trips", { pickup: PICKUP, destination: HOSPITAL });
+    const roads = createServer((_, res) =>
+      res.setHeader("content-type", "application/json").end(
+        JSON.stringify({ routes: [{ distance: 9000, duration: 23 * 60, geometry: { coordinates: [[74.32, 31.485], [74.33, 31.5]] } }] }),
+      ),
+    );
+    await new Promise<void>((r) => roads.listen(0, "127.0.0.1", r));
+    const before = { mapsProvider: config.mapsProvider, osrmUrl: config.osrmUrl };
+    Object.assign(config, { mapsProvider: "osrm", osrmUrl: `http://127.0.0.1:${(roads.address() as AddressInfo).port}` });
+    try {
+      await driver.call("POST", `/trips/${trip.id}/accept`);
+      const stored = (await patient.call("GET", `/trips/${trip.id}`)).body.trip;
+      expect(stored).toMatchObject({ etaMin: 23, etaSource: "road" });
+      const alerts = JSON.stringify((await patient.call("GET", "/notifications")).body);
+      expect(alerts).toContain("is about 23 min away");
+    } finally {
+      Object.assign(config, before);
+      roads.close();
+    }
   });
 
   it("moves only forward, by the assigned driver, and frees the vehicle at the end", async () => {
