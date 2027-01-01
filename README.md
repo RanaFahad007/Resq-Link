@@ -1,0 +1,82 @@
+# ResQLink
+
+Ambulance requests, blood orders and donor matching for Lahore, as one connected system. Final year project, University of Gujrat.
+
+| Part | Folder | Used by |
+|---|---|---|
+| Phone app (Flutter) | `ResQLink-Showcase-Source/ResQLink-Showcase` | Patients, donors, drivers, blood bank staff |
+| Web portals (Next.js) | `ResQLink-Showcase-Source/admin-web` | Administrators, blood banks, hospitals |
+| API (Node.js, Express, TypeScript) | `ResQLink-Showcase-Source/backend` | The app and the portals |
+| Demand forecast (Python) | `ResQLink-Showcase-Source/backend/forecast` | Started by the API |
+
+Only the API reads and writes the database (Cloud Firestore). The app and portals get live changes over Socket.IO.
+
+![Blood bank dashboard](docs/screenshots/bank-dashboard.png)
+
+## Run it on one computer
+
+You need Node.js 20+, Java 21 and Python 3. For the phone app you also need Flutter 3.44 and an Android emulator or phone.
+
+```powershell
+node start-demo.mjs
+```
+
+This starts a local database, adds sample data, and starts the API and the web portals. Every start begins with fresh data, so accounts you register are gone after a restart. Ctrl+C stops everything.
+
+Then open http://localhost:3000, and start the phone app:
+
+```powershell
+cd ResQLink-Showcase-Source/ResQLink-Showcase
+flutter run
+```
+
+The app reaches the API through USB debugging. If you connect a phone or emulator after the start, run `adb reverse tcp:4000 tcp:4000` once. For a phone on Wi-Fi, build with the computer's address: `flutter run --dart-define=API_URL=http://192.168.1.10:4000/api`.
+
+## Demo accounts
+
+The password is `Demo@1234` for all of them. All people and data are fictional.
+
+| Role | Email | Use in |
+|---|---|---|
+| Patient | `patient@resqlink.test`, `patient2@resqlink.test` | App |
+| Donor | `donor@resqlink.test` | App |
+| Ambulance driver | `driver@resqlink.test`, `driver2@resqlink.test` | App |
+| Blood courier | `courier@resqlink.test` | App |
+| Blood bank | `bank@resqlink.test` | Web, app |
+| Blood bank waiting for approval | `bank3@resqlink.test` | Web |
+| Hospital | `hospital@resqlink.test` | Web |
+| Administrator | `admin@resqlink.test` | Web |
+
+[docs/DEMO.md](docs/DEMO.md) is a presentation script.
+
+## Tests
+
+```powershell
+cd ResQLink-Showcase-Source/backend;  npm run typecheck; npm run test:emulators   # starts its own database
+cd ResQLink-Showcase-Source/backend/forecast;  python -m unittest
+cd ResQLink-Showcase-Source/ResQLink-Showcase;  flutter analyze; flutter test
+cd ResQLink-Showcase-Source/admin-web;  npm run typecheck; npm run build
+```
+
+Stop the demo before `test:emulators`, because both use port 8080. If the demo is running, use `npm test` instead: tests have their own database and do not touch the demo data.
+
+## What is simulated
+
+These outside services need accounts that the team does not have yet. The screens label them where it matters.
+
+| Service | Now | Later |
+|---|---|---|
+| Payments | Test gateway that can approve, decline or stay uncertain. No real money moves | JazzCash, Easypaisa or card |
+| Maps | OpenStreetMap and OSRM roads, with no live traffic. A straight-line estimate without internet | Google Maps |
+| Assistant | Fixed rules for guidance and urgent wording. It gives no diagnosis | AI service |
+| Email codes | Printed in the window that runs the demo | Any SMTP account |
+| Google and phone sign-in, background push | Hidden | Real Firebase project |
+
+The forecast uses generated history, and the page says so. Limits such as 90 days between donations are project settings in `backend/src/config.ts`, not medical policy.
+
+## Documents
+
+- [docs/DEMO.md](docs/DEMO.md): presentation script
+- [docs/API.md](docs/API.md): API reference
+- [docs/TRACEABILITY.md](docs/TRACEABILITY.md): each requirement with its screen and test
+- [docs/OWNER-INPUTS.md](docs/OWNER-INPUTS.md): what is needed to connect real services
