@@ -8,3 +8,21 @@
 # Logs & temp files
 **/firebase-debug.log
 **/*.log
+
+# Machine-specific and secret files
+**/android/local.properties
+**/.env
+**/.env.local
+**/*service-account*.json
+**/key.properties
+**/*.jks
+
+# Node
+**/node_modules/
+**/.next/
+**/dist/
+**/*.tsbuildinfo
+
+# Backend runtime data
+**/backend/uploads/
+**/backend/.emulator-data/
